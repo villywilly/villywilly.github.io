@@ -49,7 +49,8 @@
         async function main() { while (true) {
             await sleep(1000);
             if (rand(1,2) == 1) {
-                response = rchoice(rsponses);
+                if (uchoice == "1") {responce = rchoice(responses);}
+                else if (uchoice == "2") {response = rchoice(british_responses);}
                 if (attempt === false) {
                     attempt = true;
                     document.write('Success! Use the back button to return to main page. <br><hr>');
