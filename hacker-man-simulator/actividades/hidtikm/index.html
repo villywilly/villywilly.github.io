@@ -51,6 +51,11 @@
             if (rand(1,2) == 1) {
                 if (uchoice == "1") {responce = rchoice(responses);}
                 else if (uchoice == "2") {response = rchoice(british_responses);}
+                else {
+                    while (true) {
+                        sleep(250);
+                        document.write("[Error | 120] Connection failed: Unable to find requested channel.");
+                        }
                 if (attempt === false) {
                     attempt = true;
                     document.write('Success! Use the back button to return to main page. <br><hr>');
