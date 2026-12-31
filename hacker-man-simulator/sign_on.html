@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Signing on to Hackerman Network</title>
+  </head>
+  <body>
+    <script>
+        async function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        function rand(min,max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        function rchoice(array) {
+            return randomElement = array[Math.floor(Math.random() * array.length)];
+        }
+        const numbers = [
+          "192.168.4.52"
+          ,"192.168.9.87"
+          ,"192.168.12.25"
+          ,"192.168.6.74"
+        ]
+      async function ssleep(min, max) {
+        await sleep(rand(min,max));
+      }
+      async function main() {
+        let message = ""
+          for (let i = 0; i < 5; i++) {
+              switch (i) {
+                  case 0 :
+                      message = ".";
+                      break;
+                  case 1 :
+                      message = "..";
+                      break;
+                  case 2 :
+                      message = "...";
+                      break;
+                  case 3:
+                      message = "...."; break;
+                  case 4 :
+                      message = "....."; break;
+                  default:
+                      message = ".";
+              }
+              document.getElementById("loading").textContent = message;
+              await sleep(1000);
+          }main();}
+      async function connect(){
+        main();
+        document.getElementById("button").textContent = 'Connecting';
+        document.getElementById("title").textContent = 'Connecting to Hackerman Network';
+        await sleep(250);
+        document.getElementById("step").textContent = 'Begin';
+        await sleep(250);
+        document.getElementById("step").textContent = `Step 1: Dialing ${rchoice(numbers)}`;
+        await ssleep(5000,10000);
+        document.getElementById("step").textContent = 'Step 2: Connected at 52000 bps'
+        await ssleep(500);
+        document.getElementById("step").textContent = 'Step 3: Requesting network attention'
+        await ssleep(100,10000);
+        document.getElementById("step").textContent = 'Step 4: Talking to network'
+        await ssleep(1000,1000);
+        document.getElementById("step").textContent = 'Step 5: Connecting to Hackerman Network'
+        await ssleep(1000,4000);
+        document.getElementById("step").textContent = 'Step 6: Checking password'
+        await ssleep(1000,10000);
+        document.getElementById("step").textContent = 'Step 7: Checking permission level'
+        await ssleep(1000,5000);
+        document.getElementById("step").textContent = "Welcome to the Hackerman Network!"
+        await sleep(100);
+        window.location.href = "./actividades/approval/index.htm"
+      }
+
+
+    </script>
+    <h1 id="title">Hackerman Network</h1>
+    <hr><br>
+      <button id="button" onclick="connect()">Sign-On</button>
+    <h2 id="step"></h2>
+    <h3 id="loading"></h3>
+  </body>
+</html>

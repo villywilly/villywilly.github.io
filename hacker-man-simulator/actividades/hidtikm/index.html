@@ -32,6 +32,9 @@
             ,"[Henry] Right, if we ally with them, we may be able to beat them after all."
             ,"[James] Okay, I will be sure to let the king know."
         ]
+        const err_responses = [
+          "[Error | 400 ] Failed to connect to requested network channel."
+        ]
         function sleep(ms) {
             return new Promise(resolve => setTimeout(resolve, ms));
         }
@@ -49,8 +52,9 @@
         async function main() { while (true) {
             await sleep(1000);
             if (rand(1,2) == 1) {
-                if (uchoice == "1") {responce = rchoice(responses);}
+                if (uchoice == "1") {response = rchoice(responses);}
                 else if (uchoice == "2") {response = rchoice(british_responses);}
+                else {response = err_responses[0];}
                 /* else {
                     while (true) {
                         sleep(250);
